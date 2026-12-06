@@ -1,4 +1,5 @@
 from langchain_community.document_loaders import PyPDFLoader
+# Best Text splitter for PDF is RecursiveCharacterTextSplitter
 from langchain_text_splitters import RecursiveCharacterTextSplitter
 
 
@@ -18,3 +19,4 @@ splitter = RecursiveCharacterTextSplitter(
 chunks = splitter.split_documents(docs)
 
 print(chunks[0].page_content)
+print("length of splitter ", len(chunks))
