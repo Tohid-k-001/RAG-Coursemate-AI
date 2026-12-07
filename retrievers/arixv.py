@@ -1,9 +1,9 @@
 from langchain_community.retrievers import ArxivRetriever
 
 # create the retriever
-retriever = ArxivRetriever(
-    load_max_docs=2,     
-    get_ful_document=False,
+retriever = ArxivRetriever(  # type: ignore[call-arg]
+    load_max_docs=2,
+    get_full_document=False,
 )
 
 # query arxiv
