@@ -2,8 +2,9 @@ from langchain_core.documents import Document
 from langchain_community.vectorstores import Chroma
 from langchain_community.embeddings import HuggingFaceEmbeddings
 from langchain_classic.retrievers.multi_query import MultiQueryRetriever
-from langchain_mistralai import ChatMistralAI
+from langchain_groq import ChatGroq
 from dotenv import load_dotenv
+from langchain_groq import ChatGroq
 
 
 
@@ -25,7 +26,10 @@ vectorstore = Chroma.from_documents(docs, embeddings)
 retriever = vectorstore.as_retriever()
 
 
-llm = ChatMistralAI(model="mistral-small-latest")
+llm = ChatGroq(
+    model="openai/gpt-oss-120b",
+    temperature=0.2  # Lower temperature is better for factual RAG answers
+)
 
 multi_query_retriever = MultiQueryRetriever.from_llm(
     retriever=retriever,
