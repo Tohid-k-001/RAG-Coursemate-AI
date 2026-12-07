@@ -3,7 +3,7 @@ from langchain_community.retrievers import ArxivRetriever
 # create the retriever
 retriever = ArxivRetriever(  # type: ignore[call-arg]
     load_max_docs=2,
-    get_full_document=False,
+    get_full_documents=False,
 )
 
 # query arxiv
